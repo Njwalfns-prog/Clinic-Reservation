@@ -1,43 +1,66 @@
 <?php
+session_start();
 include '../koneksi.php';
 /** @var mysqli $conn */
 
-$data = mysqli_query($conn,
-"SELECT * FROM dokter");
+if(!isset($_SESSION['id_user'])){
+    header("Location: ../login.php");
+    exit;
+}
+
+$data = mysqli_query($conn,"SELECT * FROM dokter");
+
+include 'template/header.php';
+include 'template/sidebar.php';
 ?>
 
-<h2>Daftar Dokter</h2>
+<div class="content">
 
-<table border="1">
+<h2 class="mb-4">
+<i class="bi bi-person-badge"></i>
+Daftar Dokter
+</h2>
 
-<tr>
-<th>Nama</th>
-<th>Spesialis</th>
-<th>Aksi</th>
-</tr>
+<div class="row">
 
 <?php while($d = mysqli_fetch_assoc($data)){ ?>
 
-<tr>
+<div class="col-lg-3 col-md-6 mb-4">
 
-<td><?= $d['nama_dokter']; ?></td>
+<div class="card doctor-card shadow">
 
-<td><?= $d['spesialis']; ?></td>
+<div class="card-body text-center">
 
-<td>
+<i class="bi bi-person-circle text-primary display-1"></i>
 
-<a href="booking.php?id=
-<?= $d['id_dokter']; ?>
-">
+<h4 class="mt-3">
+<?= $d['nama_dokter']; ?>
+</h4>
+
+<p class="text-muted">
+<?= $d['spesialis']; ?>
+</p>
+
+<a
+href="booking.php?id=<?= $d['id_dokter']; ?>"
+class="btn btn-primary">
+
+<i class="bi bi-calendar-check"></i>
 
 Booking
 
 </a>
 
-</td>
+</div>
 
-</tr>
+</div>
+
+</div>
 
 <?php } ?>
 
-</table>
+</div>
+
+</div>
+
+<?php include 'template/footer.php'; ?>
